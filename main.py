@@ -26,13 +26,19 @@ class Animal:
 
     # Class Method: The method is in the class itself
     @classmethod
-    def remove(cls, id):
+    def remove(cls, id, name):
         # TODO:
         # 1. Add a checker if the given if param is valid.
         # 2. Add the actual name of the removed instance in the successful message.
+        target = next((x for x in cls.animals if x.id == id), None)
+        if target is None:
+            print(f"Animal id {id} is not valid.")
+            return
+        name = target.name
+
 
         Animal.animals = [x for x in Animal.animals if x.id != id]
-        print(f"Animal id {id} named is removed successfully.")
+        print(f"Animal id {id} named {name} is removed successfully.")
 
 
 # Class Instance (Class Object)
@@ -63,7 +69,7 @@ cat = Animal('Garfield', 'Female', 'Meow!')
 
 print(Animal.animals)
 
-Animal.remove(20)
+Animal.remove(2, "")
 
 print(Animal.animals)
 
